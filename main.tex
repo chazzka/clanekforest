@@ -1,0 +1,226 @@
+%% 
+%% Copyright 2007-2026 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[times, review, 10pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+
+
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{balance}
+\usepackage{amssymb}
+\usepackage{siunitx}
+%\interdisplaylinepenalty=2500
+\usepackage{amsthm}
+\usepackage{tabularray}
+\UseTblrLibrary{amsmath}
+\UseTblrLibrary{siunitx}
+\UseTblrLibrary{diagbox}
+\usepackage{rotating}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+%\usepackage{pstricks}    %for embedding pspicture.
+
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\floatplacement{figure}{htbp}
+\floatplacement{table}{htbp}
+
+
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\newtheorem{definition}{Definition}[section]
+
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Pattern Recognition}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{Isolation Forest in Novelty Detection Scenario}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+
+%% Author affiliation
+\author{Adam Ulrich}
+\author{Jan Krnavek}
+\author{Adam Viktorin}
+\author{Zuzana Kominkova Oplatkova}
+\author{Radek Vala}
+\author{Roman Senkerik}
+\affiliation{organization={Tomas Bata University in Zlin},%Department and Organization
+            addressline={Nad Stráněmi 4511}, 
+            city={Zlín},
+            postcode={76005}, 
+            country={Czech Republic}}
+
+%% Abstract
+\begin{abstract}
+This paper introduces a new approach to novelty detection that builds on the foundational principles of the Isolation Forest, specifically the Half-Space Tree algorithm. The enhanced algorithm is described theoretically, detailing modifications that improve its performance in identifying novel data points. Through comparative analysis, significant differences between the traditional Isolation Forest and this enhanced algorithm are highlighted, showcasing modifications that contribute to increased efficacy. Additionally, this paper provides empirical evidence demonstrating that the enhanced algorithm successfully detects novelty data points, an ability absent in the original Isolation Forest. These findings underscore the potential of the approach presented here to advance the field of anomaly detection by providing a more robust tool for identifying novel occurrences in data sets.
+\end{abstract}
+
+% highlights submitted as a separate editable file higlights.txt
+% %%Research highlights
+% \begin{highlights}
+% \item Research highlight 1
+% \item Research highlight 2
+% \end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+anomaly detection \sep novelty detection \sep Isolation Forest \sep Half-Space~Tree
+
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+
+\input{sections/introduction}
+
+\input{sections/related_works}
+
+\input{sections/theory}
+
+% \input{sections/methods}
+
+\input{sections/graph_theory}
+
+\input{sections/isolation_forest}
+
+\input{sections/novelty_isolation_forest}
+
+\input{sections/proofs}
+
+\input{sections/conclusion}
+
+
+
+\section*{CRediT authorship contribution statement}
+Adam Ulrich: Conceptualization, Methodology, Software, Formal analysis, Writing - Original Draft, Visualization. Jan Krnavek: Methodology, Validation, Investigation, Writing - Review \& Editing. Adam Viktorin: Software, Formal analysis, Validation, Writing - Review \& Editing. Zuzana Kominkova Oplatkova: Supervision, Methodology, Writing - Review \& Editing, Project administration. Radek Vala: Investigation, Data curation, Writing - Review \& Editing. Roman Senkerik: Supervision, Conceptualization, Writing - Review \& Editing, Funding acquisition.
+
+\section*{Data availability}
+All data, definitions, derivations, and experimental outcomes needed to reproduce the reported results are contained in this article. The presented procedure is fully replicable from the information provided.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Acknowledgements}
+Manuscript created March 2025; This work was supported by the Internal research project of the Faculty of Applied Informatics, Tomas Bata University in Zlin No. RVO/FAI/2024/004.
+
+%% If you have bibdatabase file and want bibtex to generate the
+%% bibitems, please use
+%%
+%\bibliographystyle{bibliography/model1-num-names} 
+\bibliographystyle{elsarticle-num}
+\bibliography{cas-refs}
+
+
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num-names.tex'.

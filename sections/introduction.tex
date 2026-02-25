@@ -1,0 +1,53 @@
+\section{Introduction}
+\label{sec:introduction}
+% Tady popíšeme obecně jak se snažíme detekovat anomalie, proč je to důležité, tisice citací na lidi kteří detekují anomalie, pak už víc k novelty detection, ukázat jak se to dělalo dřív co je cílem a proč to může být problem a nakonec uplně specificky co my chceme udělat
+
+% několik bodů
+
+% general to specific, hodně citací
+
+% 1. nejdřív popíšeme že datamining je nějaké automatizované zpracování dat, může hledat vzory, citace, může hledat clustery, citace, může hledat anomalie
+% ukaž tu hlavně algoritmy, ne konkretni aplikace, možná jednu větu ke každému?
+
+
+Data mining is a broad field that uses automated methods to process large amounts of data in various formats. That could be binary data from numerous electromechanical sensors, numerical data serialised by some processing computer, or even nominal data stored in the database.
+Data mining algorithms can be used to find specific patterns in data, a topic in the pattern mining subfield. Algorithms in this subfield solve tasks such as sequential pattern mining \cite{agrawal1995mining} and frequent itemset mining \cite{agrawal1994fast}. 
+Some solutions lie in mining for data similarities. Such similarities often form a batch in specific parts of the analysed space. It can be formed when specific attributes correlate. Another subfield of data mining focuses on identifying these batches—also called clusters in data. Various clustering algorithms have been developed, such as DBSCAN \cite{Ester1996dbscan} or \(k\)-means \cite{lloyd1982kmeans} and their successful derivatives.
+With the recent surge in IoT, a subfield of anomaly data mining has become popular. Often, the data obtained is not what we expect; sometimes, it can differ significantly from the rest and be identified as anomalies.
+
+
+% 2. teď popíšu teda co jsou ty anomalie, proč je chceme hledat, furu citaci na članky na algoritmy, kde se hledaji anomalie, opět jednu větu ke každému
+
+Anomaly detection problems can be viewed in various ways depending on the specific domain. There are anomaly detectors based on statistics (Z-score or Grubbs's test \cite{grubbs1949sample}), clusters \cite{he2003discovering}, and density-based methods like Isolation Forest \cite{liu2008isolation, liu2012isolation}.
+
+
+% 3. ted už konkretně na outlier vs novelty se zaměřením na novelty, ukaž tu svm, linear svm, lof
+
+Usually, anomaly detection is used to solve one of the following tasks (see Markou et al. in \cite{MARKOU20032481}).
+% \begin{description}[\IEEEsetlabelwidth{Novelty Detection}]
+%     \item[Outlier Detection]  task with all of the data available in advance, and the algorithm is to identify outlying anomalies. This process is unsupervised since no labels are available in advance for the input data.
+%     \item[Novelty Detection]  task with the majority of regular data available in advance and no anomalies. The algorithm is to learn how the regular data looks and later identify anomalies (in this scenario called \emph{novelties}).
+% \end{description}
+
+    Outlier detection is the task of identifying anomalies when all data are available in advance. This process is unsupervised since no labels are available in advance for the input data.
+    Novelty detection refers to the task of detecting anomalies when most of the data is regular and available in advance. The algorithm learns how regular data looks and later identifies anomalies (in this scenario, called \emph{novelties}).
+
+
+Novelty detection is a semi-supervised technique for detecting anomalies (\emph{novelties}) that are not present in the training set.
+The first algorithm mentioned in novelty detection is the One-class SVM algorithm \cite{tax2004support}. Although primarily developed for classification, this algorithm is often considered one of the first novelty-detection algorithms. It learns from the input data it surrounds; hence, it can identify data outside this boundary.
+This algorithm is based on quadratic programming, although Zhou et al. \cite{ZHOU20022927} provide an enhancement based on linear programming.
+Another novelty detection algorithm is the Local Outlier Factor (LOF), a distance-based algorithm \cite{breunig2000lof}, which assigns each object a degree of being an anomaly.
+
+One downside of the algorithms above is their lack of interpretability. It is not trivial to visualise the outcomes and understand the reasons for the point being a novelty or otherwise, making it difficult to understand the dataset's properties. That is not the case for the Isolation Forest, though, where the visualisation is its superiority.
+Elaborate research on novelty detectors has highlighted several determining properties when dealing with such problems. First, the novelty detection algorithm should be semi-supervised (that is, it can be trained on a dataset first and evaluated later). Then, the algorithm should be able to work with \(n\)-dimensional spaces. Lastly, the algorithm should evaluate both data seen during the learning phase and that which has never been seen before. Only then will the novelty detector work properly.
+
+The Half-Space Tree (HST) algorithm, introduced by Tan et al. in \cite{tan2011fast} for anomaly detection for streaming data, is a data structure that recursively partitions the data space into half-spaces to model the distribution of normal instances.
+The core of this algorithm is based on the Isolation Forest by Liu et al. \cite{liu2008isolation}, \cite{liu2012isolation}.
+It builds on the idea of a binary decision tree and alters the process of building and evaluating it to isolate anomalies. Using an algorithm based on binary trees significantly enhances the interpretability of the problem, as the tree structure allows us to visually trace and understand the decision-making process.
+
+Our main task is to utilise the HST algorithm to develop a solid and adaptable novelty detector.
+This article proposes a new HST modification, similar to Ting's in \cite{ting2013mass}, specifically tailored for detecting novelties.
+We show that this modification is particularly well-suited for novelty detection due to its unique structure and operational approach.
+First, we provide a theoretical framework for this modified algorithm and the original Isolation Forest.
+We then provide examples of how to use it to build and evaluate the tree.
+With this framework in place, we show the distinction between the two algorithms and provide examples of their use in novelty search scenarios.

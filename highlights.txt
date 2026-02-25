@@ -1,0 +1,3 @@
+• We establish the formal theoretical framework that characterises how the Half‑Space Tree (HST) operates in novelty‑detection settings, resolving the limitations of the original Isolation Forest when evaluating previously unseen points.
+• We provide rigorous proofs demonstrating that the modified HST reliably assigns substantially different expected depths to novelty points, thereby guaranteeing their separability from regular training data under all possible tree configurations.
+• We introduce a principled foundation for using HST as a semi‑supervised novelty detector, including formalised definitions, depth‑expectation analysis, and conditions under which the method consistently encloses unseen data within higher‑level leaves.

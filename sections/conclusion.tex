@@ -1,0 +1,15 @@
+\section{Discussion and Conclusions}
+\label{sec:conclusion}
+In Section \ref{sec:novelty_isolation_forest}, we presented the initial problem of novelty detection and highlighted the exact areas where the original Isolation Forest can be enhanced to be successfully used in novelty detection scenarios.
+Later in this section, we propose our solution based on the Half-Space Tree algorithm.
+Through the examples in Section \ref{example:novelty_tree_create}, we show how to build an HST using a descriptive dataset.
+Experiments in this paper fully demonstrate that, using our proposed enhancement, it is possible to successfully isolate previously unseen novelty data points whose depths are reasonably different from those of the regular, trained-on data points.
+This assumption is later solidified by proofs showing the theoretical outcomes if all possible solutions were assessed. Namely, Table \ref{table_big_novelty} shows that the expected depth of the novelty point when evaluated using the enhanced approach differs much more significantly from other points as opposed to the original approach seen in Table \ref{table_big_original}.
+
+In summary, the research presented herein introduces a novel approach that effectively handles specific novelty points, as evidenced through a detailed example.
+Notably, comparisons between the Isolation Forest and Half-Space Tree algorithms indicate significant improvements in detecting novelty points, suggesting enhanced performance in this area.
+Such findings affirm the practical utility of the new approach and highlight its potential adaptability to various situations within the algorithmic framework. 
+However, this approach no longer detects outliers, as it now operates in semi-supervised mode.
+
+For future work, several methodological aspects remain open. First, when introducing practical constraints such as a maximum tree depth, the resulting structure may contain leaves that hold more than a single data point. In such cases, the exact depth of these points must be estimated rather than observed. While the original Isolation Forest provides a principled way to approximate depths under similar circumstances, these theoretical assumptions do not directly transfer to our HS‑Tree construction, which behaves differently and therefore cannot safely rely on the standard Isolation Forest depth‑estimation formula. Developing a reliable, model‑specific depth estimator will thus be an important direction for further research.
+Second, attention must be given to the choice of the initial operating range. In our current formulation, we assume that the initial range is selected to be “sufficiently large,” yet this notion remains informal. A more precise characterisation-—together with practical heuristics or data‑driven methods for estimating an appropriate initial range—-will be essential for making the approach robust and applicable across datasets with different scales and distributions.
